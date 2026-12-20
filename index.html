@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Free browser-based image and PDF tools. Convert, compress, crop, merge, and split files privately on your device.">
+  <title>FileKit — Simple tools for your files</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="FileKit home"><span class="brand-mark">F</span> filekit</a>
+    <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#privacy">Privacy</a></nav>
+    <a class="github-link" href="https://github.com/vikas87895/file-tools-web" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> YOUR FILES STAY YOURS</p>
+        <h1>Small tools.<br><span>Big file energy.</span></h1>
+        <p class="hero-text">Convert, compress, and crop images or get your PDFs in shape — right in your browser. No uploads, no account, no fuss.</p>
+        <a class="primary-link" href="#workspace">Open the toolbox <span aria-hidden="true">↓</span></a>
+        <div class="trust-row"><span>✓ No sign-up</span><span>✓ Processed on your device</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="file-card card-back"><span class="file-icon purple">PDF</span><i></i><i></i></div>
+        <div class="file-card card-front"><span class="file-icon coral">IMG</span><b>your-file.png</b><small>Ready to transform</small><div class="progress"><span></span></div></div>
+        <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section class="tool-intro" id="tools">
+      <div><p class="eyebrow">THE TOOLBOX</p><h2>What are we working on?</h2></div>
+      <p>Pick a workspace to see the tools. Everything runs locally in this tab.</p>
+    </section>
+    <div class="tool-cards" aria-label="Available tools">
+      <button class="tool-card selected" data-mode="image"><span class="tool-emoji">🖼️</span><span class="tool-card-title">Image studio</span><span class="tool-card-desc">Convert · Compress · Crop · Resize</span><span class="card-arrow">↗</span></button>
+      <button class="tool-card" data-mode="pdf"><span class="tool-emoji">📄</span><span class="tool-card-title">PDF studio</span><span class="tool-card-desc">Crop · Merge · Split · Optimize</span><span class="card-arrow">↗</span></button>
+    </div>
+
+    <section class="workspace" id="workspace">
+      <div class="workspace-heading"><div><p class="eyebrow">FILEKIT WORKSPACE</p><h2 id="workspace-title">Image studio</h2></div><span class="local-badge"><span class="status-dot"></span> On-device processing</span></div>
+      <div class="workspace-tabs" role="tablist" aria-label="File tool category">
+        <button class="tab active" role="tab" aria-selected="true" data-mode="image">Images</button>
+        <button class="tab" role="tab" aria-selected="false" data-mode="pdf">PDFs</button>
+      </div>
+
+      <div class="tool-panel" id="image-panel">
+        <div class="panel-main">
+          <label class="dropzone" id="image-dropzone" for="image-input">
+            <input id="image-input" type="file" accept="image/*" hidden>
+            <span class="upload-icon">↑</span><strong>Drop an image here</strong><span>or <u>browse files</u></span><small>PNG, JPG, WEBP, GIF, and other browser-readable images</small>
+          </label>
+          <div class="image-preview hidden" id="image-preview-wrap">
+            <div class="preview-top"><div><strong id="image-name">Image preview</strong><span id="image-info"></span></div><button class="text-button" id="clear-image" type="button">Remove file</button></div>
+            <div class="canvas-wrap" id="canvas-wrap"><canvas id="image-canvas" aria-label="Image preview. Drag over the image to select a crop area."></canvas><div class="crop-selection hidden" id="crop-selection"></div></div>
+            <p class="preview-hint" id="preview-hint">Tip: drag on the image to select a crop area.</p>
+          </div>
+          <div class="output-row"><span class="output-label">Output</span><span id="output-summary">Choose an image to get started</span></div>
+          <button class="action-button" id="process-image" type="button" disabled><span>Make my file</span><span>→</span></button>
+          <p class="message" id="image-message" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="settings">
+          <h3>Image settings</h3>
+          <label class="field-label" for="image-format">Convert to</label>
+          <select id="image-format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select>
+          <div class="setting-heading"><label class="field-label" for="quality">Compression quality</label><span id="quality-value">82%</span></div>
+          <input id="quality" type="range" min="10" max="100" value="82">
+          <p class="field-note">Lower quality makes smaller JPEG and WEBP files. PNG is lossless.</p>
+          <div class="divider"></div>
+          <h3>Resize <span class="optional">optional</span></h3>
+          <div class="dimension-row"><label><span class="sr-only">Width in pixels</span><input id="resize-width" type="number" min="1" max="12000" placeholder="Width"></label><span>×</span><label><span class="sr-only">Height in pixels</span><input id="resize-height" type="number" min="1" max="12000" placeholder="Height"></label></div>
+          <p class="field-note">Leave both blank to keep the original size. Enter both dimensions to resize.</p>
+          <div class="divider"></div>
+          <h3>Crop <span class="optional">optional</span></h3>
+          <button class="secondary-button" id="clear-crop" type="button" disabled>Clear crop selection</button>
+          <p class="field-note">Drag across the preview to select the area to keep.</p>
+        </aside>
+      </div>
+
+      <div class="tool-panel hidden" id="pdf-panel">
+        <div class="panel-main">
+          <label class="dropzone" id="pdf-dropzone" for="pdf-input">
+            <input id="pdf-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+            <span class="upload-icon">↑</span><strong>Drop PDF files here</strong><span>or <u>browse files</u></span><small>PDF documents · choose multiple files to merge</small>
+          </label>
+          <div class="pdf-files hidden" id="pdf-files"></div>
+          <div class="output-row"><span class="output-label">Action</span><span id="pdf-summary">Choose one or more PDF files</span></div>
+          <button class="action-button" id="process-pdf" type="button" disabled><span>Process PDF</span><span>→</span></button>
+          <p class="message" id="pdf-message" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="settings">
+          <h3>PDF action</h3>
+          <label class="field-label" for="pdf-action">Choose a tool</label>
+          <select id="pdf-action"><option value="crop">Crop pages</option><option value="merge">Merge files</option><option value="split">Extract page range</option><option value="optimize">Optimize / re-save</option></select>
+          <div id="crop-settings">
+            <div class="setting-heading"><label class="field-label" for="crop-margin">Crop margin</label><span>points</span></div>
+            <input id="crop-margin" type="number" min="0" max="500" value="24">
+            <p class="field-note">Applies the same margin to every edge of each page.</p>
+          </div>
+          <div id="range-settings" class="hidden">
+            <label class="field-label" for="page-range">Pages to extract</label>
+            <input id="page-range" type="text" placeholder="e.g. 1-3, 5">
+            <p class="field-note">Page numbers start at 1. Use commas and ranges.</p>
+          </div>
+          <div class="divider"></div>
+          <div class="pdf-note"><span>🔒</span><p>PDF processing uses PDF-lib in your browser. Your files are never sent to a server.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="privacy" id="privacy"><span class="privacy-icon">✦</span><div><h2>Private by design.</h2><p>Your files are processed on your device and never uploaded. PDF tools load the open-source PDF-lib library from a CDN when needed.</p></div><span class="privacy-check">✓ LOCAL ONLY</span></section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark">F</span> filekit</a><span>Made for the files that make your day.</span><a href="https://github.com/vikas87895/file-tools-web" target="_blank" rel="noreferrer">Open source on GitHub ↗</a></footer>
+</body>
+</html>
